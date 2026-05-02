@@ -1,0 +1,155 @@
+{
+  "experiment_name": "family_b_bridge_visibility_probe",
+  "question": "Does the Family B visibility ladder survive when we swap the classic tiny transformer backbone for a more LLM-like tiny bridge backbone?",
+  "protocol": "held-out template split with prompt-aligned checkpoint selection",
+  "suite": {
+    "name": "family_b_two_clue_aggregation_stage1",
+    "description": "A shared-distribution synthetic suite where the correct next token depends on combining two earlier clues, evaluated under held-out template combinations built from the same token inventory, using an expanded task-family set.",
+    "num_task_instances": 16,
+    "num_training_sentences": 768,
+    "num_validation_sentences": 256,
+    "num_test_sentences": 256,
+    "num_eval_cases": 128
+  },
+  "config": {
+    "variants": [
+      "modern_bridge_v2"
+    ],
+    "scale": "stage1",
+    "seeds": [
+      27
+    ],
+    "max_epochs": 4,
+    "min_epochs": 1,
+    "patience": 2,
+    "learning_rate": 0.01
+  },
+  "results_by_variant": {
+    "modern_bridge_v2": [
+      {
+        "seed": 27,
+        "no_clue_visible": {
+          "model_variant": "modern_bridge_v2",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 48,
+            "num_heads": 4,
+            "num_layers": 3,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014982261342083802,
+            "avg_margin": -0.007969463858898962,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "one_clue_visible": {
+          "model_variant": "modern_bridge_v2",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 48,
+            "num_heads": 4,
+            "num_layers": 3,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.0234375,
+          "aggregate": {
+            "accuracy": 0.0078125,
+            "avg_correct_prob": 0.015042919741972582,
+            "avg_margin": -0.005090650691272458,
+            "num_cases": 128,
+            "num_failures": 127
+          }
+        },
+        "two_clues_visible": {
+          "model_variant": "modern_bridge_v2",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 48,
+            "num_heads": 4,
+            "num_layers": 3,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 4,
+          "best_val_prompt_accuracy": 0.59375,
+          "aggregate": {
+            "accuracy": 0.6015625,
+            "avg_correct_prob": 0.43731660865887534,
+            "avg_margin": 0.08202233256452018,
+            "num_cases": 128,
+            "num_failures": 51
+          }
+        }
+      }
+    ]
+  },
+  "summary": {
+    "modern_bridge_v2": {
+      "no_clue_visible": {
+        "accuracy": {
+          "mean": 0.015625,
+          "std": 0.0,
+          "values": [
+            0.015625
+          ]
+        },
+        "avg_margin": {
+          "mean": -0.007969463858898962,
+          "std": 0.0,
+          "values": [
+            -0.007969463858898962
+          ]
+        }
+      },
+      "one_clue_visible": {
+        "accuracy": {
+          "mean": 0.0078125,
+          "std": 0.0,
+          "values": [
+            0.0078125
+          ]
+        },
+        "avg_margin": {
+          "mean": -0.005090650691272458,
+          "std": 0.0,
+          "values": [
+            -0.005090650691272458
+          ]
+        }
+      },
+      "two_clues_visible": {
+        "accuracy": {
+          "mean": 0.6015625,
+          "std": 0.0,
+          "values": [
+            0.6015625
+          ]
+        },
+        "avg_margin": {
+          "mean": 0.08202233256452018,
+          "std": 0.0,
+          "values": [
+            0.08202233256452018
+          ]
+        }
+      },
+      "delta_two_minus_one": {
+        "accuracy": {
+          "mean": 0.59375,
+          "std": 0.0,
+          "values": [
+            0.59375
+          ]
+        }
+      }
+    }
+  }
+}

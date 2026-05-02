@@ -1,0 +1,526 @@
+{
+  "experiment_name": "family_b_depth_visibility_grid_probe",
+  "question": "How does the depth effect change as Family B moves from zero visible clues to one visible clue to two visible clues?",
+  "protocol": "held-out template split with validation prompt-accuracy checkpoint selection",
+  "suite": {
+    "name": "family_b_two_clue_aggregation_stage1",
+    "description": "A shared-distribution synthetic suite where the correct next token depends on combining two earlier clues, evaluated under held-out template combinations built from the same token inventory, using an expanded task-family set.",
+    "num_task_instances": 16,
+    "num_training_sentences": 768,
+    "num_validation_sentences": 256,
+    "num_test_sentences": 256,
+    "num_eval_cases": 128
+  },
+  "visibility_levels": {
+    "seq_len_2": {
+      "seq_len": 2,
+      "label": "no_clue_visible"
+    },
+    "seq_len_4": {
+      "seq_len": 4,
+      "label": "one_clue_visible"
+    },
+    "seq_len_5": {
+      "seq_len": 5,
+      "label": "two_clues_visible"
+    }
+  },
+  "config": {
+    "scale": "stage1",
+    "seeds": [
+      27,
+      37,
+      467,
+      1167,
+      1187
+    ],
+    "max_epochs": 80,
+    "min_epochs": 20,
+    "patience": 20,
+    "learning_rate": 0.01
+  },
+  "per_seed_results": [
+    {
+      "seed": 27,
+      "seq_len_2": {
+        "baseline": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014765596972210915,
+            "avg_margin": -0.00752728880434006,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "variation": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014552140066371066,
+            "avg_margin": -0.00740620368742384,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        }
+      },
+      "seq_len_4": {
+        "baseline": {
+          "best_epoch": 8,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.4434913777949987,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        },
+        "variation": {
+          "best_epoch": 30,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.40625,
+            "avg_correct_prob": 0.3430287619789567,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 76
+          }
+        }
+      },
+      "seq_len_5": {
+        "baseline": {
+          "best_epoch": 11,
+          "best_val_prompt_accuracy": 0.984375,
+          "aggregate": {
+            "accuracy": 0.984375,
+            "avg_correct_prob": 0.9279213529807748,
+            "avg_margin": 0.873927365073996,
+            "num_cases": 128,
+            "num_failures": 2
+          }
+        },
+        "variation": {
+          "best_epoch": 15,
+          "best_val_prompt_accuracy": 1.0,
+          "aggregate": {
+            "accuracy": 1.0,
+            "avg_correct_prob": 0.941078663803637,
+            "avg_margin": 0.8972056119187073,
+            "num_cases": 128,
+            "num_failures": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 37,
+      "seq_len_2": {
+        "baseline": {
+          "best_epoch": 15,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.015495551298954524,
+            "avg_margin": -0.004555954939860385,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "variation": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.01450470987947483,
+            "avg_margin": -0.01125935722484428,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        }
+      },
+      "seq_len_4": {
+        "baseline": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.015032805458758958,
+            "avg_margin": -0.006519773967738729,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "variation": {
+          "best_epoch": 3,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.3658728572918335,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        }
+      },
+      "seq_len_5": {
+        "baseline": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.015084124832355883,
+            "avg_margin": -0.00716700560587924,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "variation": {
+          "best_epoch": 11,
+          "best_val_prompt_accuracy": 0.984375,
+          "aggregate": {
+            "accuracy": 0.984375,
+            "avg_correct_prob": 0.8962745495373383,
+            "avg_margin": 0.8267764647389413,
+            "num_cases": 128,
+            "num_failures": 2
+          }
+        }
+      }
+    },
+    {
+      "seed": 467,
+      "seq_len_2": {
+        "baseline": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.0146585602160485,
+            "avg_margin": -0.006823863051977241,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "variation": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014499025488476036,
+            "avg_margin": -0.007167347597714979,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        }
+      },
+      "seq_len_4": {
+        "baseline": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.015127316053622053,
+            "avg_margin": -0.007278007009517751,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "variation": {
+          "best_epoch": 4,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.449289169991971,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        }
+      },
+      "seq_len_5": {
+        "baseline": {
+          "best_epoch": 11,
+          "best_val_prompt_accuracy": 0.5859375,
+          "aggregate": {
+            "accuracy": 0.5859375,
+            "avg_correct_prob": 0.5415079971135128,
+            "avg_margin": 0.19491747713891527,
+            "num_cases": 128,
+            "num_failures": 53
+          }
+        },
+        "variation": {
+          "best_epoch": 6,
+          "best_val_prompt_accuracy": 0.671875,
+          "aggregate": {
+            "accuracy": 0.671875,
+            "avg_correct_prob": 0.58414395787986,
+            "avg_margin": 0.23116478561860276,
+            "num_cases": 128,
+            "num_failures": 42
+          }
+        }
+      }
+    },
+    {
+      "seed": 1167,
+      "seq_len_2": {
+        "baseline": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.013067740694168606,
+            "avg_margin": -0.006084609869503765,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "variation": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014364793689310318,
+            "avg_margin": -0.008558223558793543,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        }
+      },
+      "seq_len_4": {
+        "baseline": {
+          "best_epoch": 31,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.4611535937365261,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        },
+        "variation": {
+          "best_epoch": 5,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.44381874016835354,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        }
+      },
+      "seq_len_5": {
+        "baseline": {
+          "best_epoch": 26,
+          "best_val_prompt_accuracy": 0.53125,
+          "aggregate": {
+            "accuracy": 0.53125,
+            "avg_correct_prob": 0.5090552482288331,
+            "avg_margin": 0.04308285430306569,
+            "num_cases": 128,
+            "num_failures": 60
+          }
+        },
+        "variation": {
+          "best_epoch": 20,
+          "best_val_prompt_accuracy": 0.875,
+          "aggregate": {
+            "accuracy": 0.875,
+            "avg_correct_prob": 0.798336083884351,
+            "avg_margin": 0.6386115764826172,
+            "num_cases": 128,
+            "num_failures": 16
+          }
+        }
+      }
+    },
+    {
+      "seed": 1187,
+      "seq_len_2": {
+        "baseline": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.0078125,
+          "aggregate": {
+            "accuracy": 0.0078125,
+            "avg_correct_prob": 0.010275732089212397,
+            "avg_margin": -0.005666268851200584,
+            "num_cases": 128,
+            "num_failures": 127
+          }
+        },
+        "variation": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014827629160208744,
+            "avg_margin": -0.008098290078123682,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        }
+      },
+      "seq_len_4": {
+        "baseline": {
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.01494924417056609,
+            "avg_margin": -0.006197796254127752,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "variation": {
+          "best_epoch": 9,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.4531514714471996,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        }
+      },
+      "seq_len_5": {
+        "baseline": {
+          "best_epoch": 37,
+          "best_val_prompt_accuracy": 0.515625,
+          "aggregate": {
+            "accuracy": 0.515625,
+            "avg_correct_prob": 0.4919438734650612,
+            "avg_margin": 0.009905764018185437,
+            "num_cases": 128,
+            "num_failures": 62
+          }
+        },
+        "variation": {
+          "best_epoch": 12,
+          "best_val_prompt_accuracy": 0.8359375,
+          "aggregate": {
+            "accuracy": 0.8515625,
+            "avg_correct_prob": 0.7894643674371764,
+            "avg_margin": 0.6021692081212677,
+            "num_cases": 128,
+            "num_failures": 19
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "seq_len_2": {
+      "baseline_accuracy": {
+        "mean": 0.0140625,
+        "std": 0.0034938562148434213,
+        "values": [
+          0.015625,
+          0.015625,
+          0.015625,
+          0.015625,
+          0.0078125
+        ]
+      },
+      "variation_accuracy": {
+        "mean": 0.015625,
+        "std": 0.0,
+        "values": [
+          0.015625,
+          0.015625,
+          0.015625,
+          0.015625,
+          0.015625
+        ]
+      },
+      "delta_accuracy": {
+        "mean": 0.0015625,
+        "std": 0.0034938562148434213,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0078125
+        ]
+      }
+    },
+    "seq_len_4": {
+      "baseline_accuracy": {
+        "mean": 0.209375,
+        "std": 0.26530311379156485,
+        "values": [
+          0.5,
+          0.015625,
+          0.015625,
+          0.5,
+          0.015625
+        ]
+      },
+      "variation_accuracy": {
+        "mean": 0.48125,
+        "std": 0.04192627457812106,
+        "values": [
+          0.40625,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "delta_accuracy": {
+        "mean": 0.271875,
+        "std": 0.29285935457570755,
+        "values": [
+          -0.09375,
+          0.484375,
+          0.484375,
+          0.0,
+          0.484375
+        ]
+      }
+    },
+    "seq_len_5": {
+      "baseline_accuracy": {
+        "mean": 0.5265625,
+        "std": 0.34435316400826055,
+        "values": [
+          0.984375,
+          0.015625,
+          0.5859375,
+          0.53125,
+          0.515625
+        ]
+      },
+      "variation_accuracy": {
+        "mean": 0.8765625,
+        "std": 0.13170494070554073,
+        "values": [
+          1.0,
+          0.984375,
+          0.671875,
+          0.875,
+          0.8515625
+        ]
+      },
+      "delta_accuracy": {
+        "mean": 0.35,
+        "std": 0.37570734070467005,
+        "values": [
+          0.015625,
+          0.96875,
+          0.0859375,
+          0.34375,
+          0.3359375
+        ]
+      }
+    }
+  }
+}

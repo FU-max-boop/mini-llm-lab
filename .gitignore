@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+
+# Local automation / machine-specific runners
+launchd/
+results/*launch_logs/
+results/*agent_runs/
+results/family_b_agent_runs/
+results/family_b_error_analysis_runs/
+
+# Large or local debug outputs
+*.log
+*.pid
