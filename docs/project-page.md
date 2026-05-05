@@ -54,15 +54,15 @@ On `Family B Stage 1`, with `16` task families and `128` held-out eval cases:
 | Visibility condition | Accuracy |
 |---|---:|
 | `0` clues visible | `0.016 +/- 0.000` |
-| `1` clue visible | `0.481 +/- 0.042` |
-| `2` clues visible | `0.877 +/- 0.132` |
+| `1` clue visible | `0.500 +/- 0.000` |
+| `2` clues visible | `0.980 +/- 0.041` |
 
 The shortcut diagnostic strengthens the interpretation:
 
 | Condition | Shortcut failure rate | Correct separation rate |
 |---|---:|---:|
 | `1` clue visible | `1.000` | `0.000` |
-| `2` clues visible | `0.247` | `0.753` |
+| `2` clues visible | `0.041` | `0.959` |
 
 The model does not simply improve smoothly with longer context. It changes regime: one clue leads to a stable shortcut; two clues make near-compositional behavior possible.
 
@@ -74,8 +74,8 @@ On `Family B Stage 1`:
 
 | Probe | `seq_len = 2` | `seq_len = 4` | `seq_len = 5` |
 |---|---:|---:|---:|
-| `1 head -> 2 heads` | `0.014 -> 0.016` | `0.433 -> 0.481` | `0.570 -> 0.877` |
-| `1 layer -> 2 layers` | `0.014 -> 0.016` | `0.209 -> 0.481` | `0.527 -> 0.877` |
+| `1 head -> 2 heads` | `0.016 -> 0.016` | `0.295 -> 0.500` | `0.583 -> 0.980` |
+| `1 layer -> 2 layers` | `0.013 -> 0.016` | `0.209 -> 0.500` | `0.636 -> 0.980` |
 
 Interpretation:
 
@@ -93,14 +93,14 @@ On the same `Family B Stage 1` protocol:
 
 | Backbone | `0` clues | `1` clue | `2` clues |
 |---|---:|---:|---:|
-| classic tiny transformer | `0.016` | `0.481` | `0.877` |
+| classic tiny transformer | `0.016` | `0.500` | `0.980` |
 | modern tiny bridge | `0.016` | `0.500` | `1.000` |
 
 Shortcut comparison:
 
 | Backbone | `seq_len = 4` shortcut failure | `seq_len = 5` shortcut failure |
 |---|---:|---:|
-| classic | `1.000` | `0.247` |
+| classic | `1.000` | `0.041` |
 | modern bridge | `1.000` | `0.000` |
 
 This does not prove the claim at large-model scale, but it shows the current story is not tied only to one tiny classic backbone.
@@ -131,7 +131,8 @@ The next decisive step is to turn `Family B` into a cleaner reusable benchmark:
 
 ## Links
 
-- Public README: [../README_public.md](../README_public.md)
+- Public README: [../README.md](../README.md)
 - Main result card: [../results/family_b_main_result_card.md](../results/family_b_main_result_card.md)
 - Main memo: [../memos/family-b-visibility-and-shortcut-memo.md](../memos/family-b-visibility-and-shortcut-memo.md)
 - Bridge memo: [../memos/family-b-bridge-memo.md](../memos/family-b-bridge-memo.md)
+- Claim audit: [../results/family_b_claim_audit.md](../results/family_b_claim_audit.md)

@@ -13,28 +13,365 @@
   },
   "config": {
     "variants": [
-      "modern_bridge_v2"
+      "classic",
+      "modern_bridge"
     ],
     "scale": "stage1",
     "seeds": [
-      27
+      27,
+      37,
+      467,
+      1167,
+      1187
     ],
-    "max_epochs": 4,
-    "min_epochs": 1,
-    "patience": 2,
+    "max_epochs": 80,
+    "min_epochs": 20,
+    "patience": 20,
     "learning_rate": 0.01
   },
   "results_by_variant": {
-    "modern_bridge_v2": [
+    "classic": [
       {
         "seed": 27,
         "no_clue_visible": {
-          "model_variant": "modern_bridge_v2",
+          "model_variant": "classic",
           "model_config": {
             "vocab_size": 140,
-            "d_model": 48,
-            "num_heads": 4,
-            "num_layers": 3,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 4,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014572969701475813,
+            "avg_margin": -0.007283266453669057,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "one_clue_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 4,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 32,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.3846674054802861,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        },
+        "two_clues_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 5,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 19,
+          "best_val_prompt_accuracy": 1.0,
+          "aggregate": {
+            "accuracy": 1.0,
+            "avg_correct_prob": 0.9249989902600646,
+            "avg_margin": 0.8712694913847372,
+            "num_cases": 128,
+            "num_failures": 0
+          }
+        }
+      },
+      {
+        "seed": 37,
+        "no_clue_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 4,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014530278876009106,
+            "avg_margin": -0.01144670656958624,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "one_clue_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 4,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 3,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.40598901896737516,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        },
+        "two_clues_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 5,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 48,
+          "best_val_prompt_accuracy": 1.0,
+          "aggregate": {
+            "accuracy": 1.0,
+            "avg_correct_prob": 0.9283522395417094,
+            "avg_margin": 0.8774557130745961,
+            "num_cases": 128,
+            "num_failures": 0
+          }
+        }
+      },
+      {
+        "seed": 467,
+        "no_clue_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 4,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.01460848774695478,
+            "avg_margin": -0.0075045265093649505,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "one_clue_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 4,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 4,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.4499857322953176,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        },
+        "two_clues_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 5,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 38,
+          "best_val_prompt_accuracy": 1.0,
+          "aggregate": {
+            "accuracy": 1.0,
+            "avg_correct_prob": 0.9372873732354492,
+            "avg_margin": 0.8988184529398495,
+            "num_cases": 128,
+            "num_failures": 0
+          }
+        }
+      },
+      {
+        "seed": 1167,
+        "no_clue_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 4,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014355403547597234,
+            "avg_margin": -0.00843052490199625,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "one_clue_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 4,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 4,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.4468483110103989,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        },
+        "two_clues_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 5,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 25,
+          "best_val_prompt_accuracy": 0.90625,
+          "aggregate": {
+            "accuracy": 0.90625,
+            "avg_correct_prob": 0.8467194910626858,
+            "avg_margin": 0.7099769907945301,
+            "num_cases": 128,
+            "num_failures": 12
+          }
+        }
+      },
+      {
+        "seed": 1187,
+        "no_clue_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 4,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014729531671036966,
+            "avg_margin": -0.00774996172185638,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "one_clue_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 4,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 8,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.42455340772721684,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        },
+        "two_clues_visible": {
+          "model_variant": "classic",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 5,
+            "use_positional_embeddings": true,
+            "mlp_ratio": 2
+          },
+          "best_epoch": 7,
+          "best_val_prompt_accuracy": 0.9921875,
+          "aggregate": {
+            "accuracy": 0.9921875,
+            "avg_correct_prob": 0.8959262678399682,
+            "avg_margin": 0.8301157412843168,
+            "num_cases": 128,
+            "num_failures": 1
+          }
+        }
+      }
+    ],
+    "modern_bridge": [
+      {
+        "seed": 27,
+        "no_clue_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
             "max_seq_len": 8,
             "mlp_ratio": 4
           },
@@ -42,111 +379,478 @@
           "best_val_prompt_accuracy": 0.015625,
           "aggregate": {
             "accuracy": 0.015625,
-            "avg_correct_prob": 0.014982261342083802,
-            "avg_margin": -0.007969463858898962,
+            "avg_correct_prob": 0.014941408338927431,
+            "avg_margin": -0.007517130685300799,
             "num_cases": 128,
             "num_failures": 126
           }
         },
         "one_clue_visible": {
-          "model_variant": "modern_bridge_v2",
+          "model_variant": "modern_bridge",
           "model_config": {
             "vocab_size": 140,
-            "d_model": 48,
-            "num_heads": 4,
-            "num_layers": 3,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 8,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.4745642997149844,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        },
+        "two_clues_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 17,
+          "best_val_prompt_accuracy": 1.0,
+          "aggregate": {
+            "accuracy": 1.0,
+            "avg_correct_prob": 0.9234292507171631,
+            "avg_margin": 0.8740506800841104,
+            "num_cases": 128,
+            "num_failures": 0
+          }
+        }
+      },
+      {
+        "seed": 37,
+        "no_clue_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
             "max_seq_len": 8,
             "mlp_ratio": 4
           },
           "best_epoch": 1,
-          "best_val_prompt_accuracy": 0.0234375,
+          "best_val_prompt_accuracy": 0.015625,
           "aggregate": {
-            "accuracy": 0.0078125,
-            "avg_correct_prob": 0.015042919741972582,
-            "avg_margin": -0.005090650691272458,
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014685841197206173,
+            "avg_margin": -0.009399560498422943,
             "num_cases": 128,
-            "num_failures": 127
+            "num_failures": 126
           }
         },
-        "two_clues_visible": {
-          "model_variant": "modern_bridge_v2",
+        "one_clue_visible": {
+          "model_variant": "modern_bridge",
           "model_config": {
             "vocab_size": 140,
-            "d_model": 48,
-            "num_heads": 4,
-            "num_layers": 3,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
             "max_seq_len": 8,
             "mlp_ratio": 4
           },
-          "best_epoch": 4,
-          "best_val_prompt_accuracy": 0.59375,
+          "best_epoch": 7,
+          "best_val_prompt_accuracy": 0.5,
           "aggregate": {
-            "accuracy": 0.6015625,
-            "avg_correct_prob": 0.43731660865887534,
-            "avg_margin": 0.08202233256452018,
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.402046317642089,
+            "avg_margin": 0.0,
             "num_cases": 128,
-            "num_failures": 51
+            "num_failures": 64
+          }
+        },
+        "two_clues_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 20,
+          "best_val_prompt_accuracy": 1.0,
+          "aggregate": {
+            "accuracy": 1.0,
+            "avg_correct_prob": 0.891597440931946,
+            "avg_margin": 0.819935716587679,
+            "num_cases": 128,
+            "num_failures": 0
+          }
+        }
+      },
+      {
+        "seed": 467,
+        "no_clue_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014462118018855108,
+            "avg_margin": -0.006766883594536921,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "one_clue_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 5,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.43228755909512984,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        },
+        "two_clues_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 14,
+          "best_val_prompt_accuracy": 1.0,
+          "aggregate": {
+            "accuracy": 1.0,
+            "avg_correct_prob": 0.8969490928575397,
+            "avg_margin": 0.8335216561408743,
+            "num_cases": 128,
+            "num_failures": 0
+          }
+        }
+      },
+      {
+        "seed": 1167,
+        "no_clue_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.014988252169132465,
+            "avg_margin": -0.008374101056688232,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "one_clue_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 10,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.45515633857576177,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        },
+        "two_clues_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 16,
+          "best_val_prompt_accuracy": 1.0,
+          "aggregate": {
+            "accuracy": 1.0,
+            "avg_correct_prob": 0.8937824075110257,
+            "avg_margin": 0.824620480512749,
+            "num_cases": 128,
+            "num_failures": 0
+          }
+        }
+      },
+      {
+        "seed": 1187,
+        "no_clue_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 1,
+          "best_val_prompt_accuracy": 0.015625,
+          "aggregate": {
+            "accuracy": 0.015625,
+            "avg_correct_prob": 0.01485619919731107,
+            "avg_margin": -0.006755445936505566,
+            "num_cases": 128,
+            "num_failures": 126
+          }
+        },
+        "one_clue_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 6,
+          "best_val_prompt_accuracy": 0.5,
+          "aggregate": {
+            "accuracy": 0.5,
+            "avg_correct_prob": 0.43112507093610475,
+            "avg_margin": 0.0,
+            "num_cases": 128,
+            "num_failures": 64
+          }
+        },
+        "two_clues_visible": {
+          "model_variant": "modern_bridge",
+          "model_config": {
+            "vocab_size": 140,
+            "d_model": 32,
+            "num_heads": 2,
+            "num_layers": 2,
+            "max_seq_len": 8,
+            "mlp_ratio": 4
+          },
+          "best_epoch": 21,
+          "best_val_prompt_accuracy": 1.0,
+          "aggregate": {
+            "accuracy": 1.0,
+            "avg_correct_prob": 0.9168596277013421,
+            "avg_margin": 0.8561858976054282,
+            "num_cases": 128,
+            "num_failures": 0
           }
         }
       }
     ]
   },
   "summary": {
-    "modern_bridge_v2": {
+    "classic": {
       "no_clue_visible": {
         "accuracy": {
           "mean": 0.015625,
           "std": 0.0,
           "values": [
+            0.015625,
+            0.015625,
+            0.015625,
+            0.015625,
             0.015625
           ]
         },
         "avg_margin": {
-          "mean": -0.007969463858898962,
-          "std": 0.0,
+          "mean": -0.008482997231294576,
+          "std": 0.0017117554102274613,
           "values": [
-            -0.007969463858898962
+            -0.007283266453669057,
+            -0.01144670656958624,
+            -0.0075045265093649505,
+            -0.00843052490199625,
+            -0.00774996172185638
           ]
         }
       },
       "one_clue_visible": {
         "accuracy": {
-          "mean": 0.0078125,
+          "mean": 0.5,
           "std": 0.0,
           "values": [
-            0.0078125
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
           ]
         },
         "avg_margin": {
-          "mean": -0.005090650691272458,
+          "mean": 0.0,
           "std": 0.0,
           "values": [
-            -0.005090650691272458
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
           ]
         }
       },
       "two_clues_visible": {
         "accuracy": {
-          "mean": 0.6015625,
-          "std": 0.0,
+          "mean": 0.9796875,
+          "std": 0.04119195727020021,
           "values": [
-            0.6015625
+            1.0,
+            1.0,
+            1.0,
+            0.90625,
+            0.9921875
           ]
         },
         "avg_margin": {
-          "mean": 0.08202233256452018,
-          "std": 0.0,
+          "mean": 0.837527277895606,
+          "std": 0.0755205794134956,
           "values": [
-            0.08202233256452018
+            0.8712694913847372,
+            0.8774557130745961,
+            0.8988184529398495,
+            0.7099769907945301,
+            0.8301157412843168
           ]
         }
       },
       "delta_two_minus_one": {
         "accuracy": {
-          "mean": 0.59375,
+          "mean": 0.4796875,
+          "std": 0.04119195727020021,
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.40625,
+            0.4921875
+          ]
+        }
+      }
+    },
+    "modern_bridge": {
+      "no_clue_visible": {
+        "accuracy": {
+          "mean": 0.015625,
           "std": 0.0,
           "values": [
-            0.59375
+            0.015625,
+            0.015625,
+            0.015625,
+            0.015625,
+            0.015625
+          ]
+        },
+        "avg_margin": {
+          "mean": -0.007762624354290893,
+          "std": 0.001131330949031142,
+          "values": [
+            -0.007517130685300799,
+            -0.009399560498422943,
+            -0.006766883594536921,
+            -0.008374101056688232,
+            -0.006755445936505566
+          ]
+        }
+      },
+      "one_clue_visible": {
+        "accuracy": {
+          "mean": 0.5,
+          "std": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        "avg_margin": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "two_clues_visible": {
+        "accuracy": {
+          "mean": 1.0,
+          "std": 0.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "avg_margin": {
+          "mean": 0.8416628861861681,
+          "std": 0.02285104029803037,
+          "values": [
+            0.8740506800841104,
+            0.819935716587679,
+            0.8335216561408743,
+            0.824620480512749,
+            0.8561858976054282
+          ]
+        }
+      },
+      "delta_two_minus_one": {
+        "accuracy": {
+          "mean": 0.5,
+          "std": 0.0,
+          "values": [
+            0.5,
+            0.5,
+            0.5,
+            0.5,
+            0.5
           ]
         }
       }

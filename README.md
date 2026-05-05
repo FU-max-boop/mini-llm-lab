@@ -36,21 +36,21 @@ On the expanded `Family B Stage 1` suite:
 | Visibility condition | Held-out accuracy |
 |---|---:|
 | `0` clues visible | `0.016 +/- 0.000` |
-| `1` clue visible | `0.481 +/- 0.042` |
-| `2` clues visible | `0.877 +/- 0.132` |
+| `1` clue visible | `0.500 +/- 0.000` |
+| `2` clues visible | `0.980 +/- 0.041` |
 
 The shortcut diagnostic shows the same regime change:
 
 | Condition | Shortcut failure rate | Correct separation rate |
 |---|---:|---:|
 | `1` clue visible | `1.000` | `0.000` |
-| `2` clues visible | `0.247` | `0.753` |
+| `2` clues visible | `0.041` | `0.959` |
 
 The first bridge to a more LLM-like tiny backbone (`RoPE + RMSNorm + SwiGLU`) preserves the story and makes it cleaner:
 
 | Backbone | `0` clues | `1` clue | `2` clues |
 |---|---:|---:|---:|
-| classic tiny transformer | `0.016` | `0.481` | `0.877` |
+| classic tiny transformer | `0.016` | `0.500` | `0.980` |
 | modern tiny bridge | `0.016` | `0.500` | `1.000` |
 
 ## Main Figure
@@ -115,9 +115,16 @@ Or run the compact public reproduction script:
 bash scripts/reproduce_family_b_main.sh
 ```
 
+Run the public claim audit:
+
+```bash
+python3 scripts/audit_public_claims.py
+```
+
 ## Key Artifacts
 
 - Main result card: [results/family_b_main_result_card.md](results/family_b_main_result_card.md)
+- Claim audit: [results/family_b_claim_audit.md](results/family_b_claim_audit.md)
 - Main memo: [memos/family-b-visibility-and-shortcut-memo.md](memos/family-b-visibility-and-shortcut-memo.md)
 - Bridge memo: [memos/family-b-bridge-memo.md](memos/family-b-bridge-memo.md)
 - Project page draft: [docs/project-page.md](docs/project-page.md)

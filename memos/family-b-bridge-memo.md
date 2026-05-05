@@ -1,141 +1,76 @@
 # Family B Bridge Memo
 
-日期: 2026-04-20
+Date: 2026-05-05
 
-主题：`Does the Family B shortcut/composition story survive under a more LLM-like tiny backbone?`
+Audit status: `PASS` via [family_b_claim_audit.md](../results/family_b_claim_audit.md).
 
 ## 1. Motivation
 
-By this point, the main `Family B` story was already supported by:
+The main `Family B` result shows a visibility-gated transition from shortcut behavior to near-compositional behavior. The bridge question is:
 
-- the base suite
-- a broader `10`-seed run
-- a `Stage 1` scale-up to `16` task families
-- head/depth grids across the visibility ladder
-
-The next obvious question was:
-
-`Is this story tied only to our original tiny transformer, or does it survive under a more LLM-like tiny backbone?`
-
-That is the purpose of the bridge experiment.
+`Does this story survive if we replace the classic tiny transformer with a more LLM-like tiny decoder-only backbone?`
 
 ## 2. Bridge Design
 
-We kept the following fixed:
+Fixed:
 
 - `Family B Stage 1`
 - held-out template protocol
-- prompt-aligned checkpoint selection
-- same seed set: `27, 37, 467, 1167, 1187`
-- same key probes:
-  - visibility ladder
-  - shortcut diagnostic
+- validation prompt-accuracy checkpoint selection
+- seeds: `27, 37, 467, 1167, 1187`
 
-We changed only the backbone.
+Changed:
 
-### Classic Backbone
+- classic tiny transformer vs modern bridge backbone
 
-- learned absolute positional embeddings
-- `LayerNorm`
-- `ReLU` MLP
-- standard multi-head attention
-
-### Modern Bridge Backbone
+The modern bridge backbone uses:
 
 - `RoPE`
 - `RMSNorm`
 - `SwiGLU`
-- still tiny and controlled:
-  - `d_model = 32`
-  - `2 heads`
-  - `2 layers`
+- `d_model = 32`
+- `2 heads`
+- `2 layers`
 
-The bridge backbone is implemented here:
+Backbone implementation:
 
 - [modern_tiny_transformer.py](../models/modern_tiny_transformer.py)
 
-Bridge probes:
+## 3. Visibility Ladder
 
-- [family_b_bridge_visibility_probe.py](../experiments/family_b_bridge_visibility_probe.py)
-- [family_b_bridge_shortcut_probe.py](../experiments/family_b_bridge_shortcut_probe.py)
-
-Structured results:
-
-- [family_b_bridge_visibility_probe.json](../results/family_b_bridge_visibility_probe.json)
-- [family_b_bridge_shortcut_probe.json](../results/family_b_bridge_shortcut_probe.json)
-
-## 3. Visibility Ladder Result
-
-### Classic Backbone
-
-- `seq_len = 2`: `0.016`
-- `seq_len = 4`: `0.481`
-- `seq_len = 5`: `0.877`
-
-### Modern Bridge Backbone
-
-- `seq_len = 2`: `0.016`
-- `seq_len = 4`: `0.500`
-- `seq_len = 5`: `1.000`
+| Backbone | `0` clues | `1` clue | `2` clues |
+|---|---:|---:|---:|
+| classic tiny transformer | `0.016 +/- 0.000` | `0.500 +/- 0.000` | `0.980 +/- 0.041` |
+| modern tiny bridge | `0.016 +/- 0.000` | `0.500 +/- 0.000` | `1.000 +/- 0.000` |
 
 Interpretation:
 
-`The Family B visibility ladder survives the bridge experiment, and is even cleaner under the more LLM-like backbone.`
+`The visibility-gated regime story survives the bridge. The modern bridge reaches a perfectly clean full-visibility result on this audited run.`
 
-The qualitative regime story remains the same:
+## 4. Shortcut Diagnostic
 
-- no clues visible: almost complete failure
-- one clue visible: stable partial success
-- two clues visible: strong jump into near-compositional success
-
-## 4. Shortcut Diagnostic Result
-
-### Classic Backbone
-
-- `seq_len = 4`
-  - `shortcut_failure_rate = 1.000`
-  - `correct_separation_rate = 0.000`
-- `seq_len = 5`
-  - `shortcut_failure_rate = 0.247`
-  - `correct_separation_rate = 0.753`
-
-### Modern Bridge Backbone
-
-- `seq_len = 4`
-  - `shortcut_failure_rate = 1.000`
-  - `correct_separation_rate = 0.000`
-- `seq_len = 5`
-  - `shortcut_failure_rate = 0.000`
-  - `correct_separation_rate = 1.000`
+| Backbone | Condition | Accuracy | Shortcut failure rate | Correct separation rate |
+|---|---|---:|---:|---:|
+| classic tiny transformer | `1` clue visible | `0.500` | `1.000` | `0.000` |
+| classic tiny transformer | `2` clues visible | `0.980` | `0.041` | `0.959` |
+| modern tiny bridge | `1` clue visible | `0.500` | `1.000` | `0.000` |
+| modern tiny bridge | `2` clues visible | `1.000` | `0.000` | `1.000` |
 
 Interpretation:
 
-`The single-clue shortcut regime survives the bridge experiment as well, and its breakdown at two visible clues becomes perfectly clean under the modern tiny backbone.`
+`Both backbones show the same one-clue shortcut regime. With both clues visible, the shortcut failure nearly disappears for the classic backbone and fully disappears for the modern bridge in this run.`
 
-## 5. What This Changes
+## 5. What This Adds
 
-Before the bridge experiment, the strongest honest statement was:
+The bridge result should be used as a credibility enhancer, not as a claim of large-model realism.
 
-`Family B has a promising visibility/shortcut/composition story in a tiny controlled transformer lab.`
+It supports a narrower but useful statement:
 
-After the bridge experiment, the stronger statement is:
+`The Family B visibility/shortcut/composition story is not an artifact of only one classic toy backbone.`
 
-`That story is not supported only inside one very specific toy backbone; it survives when we move to a more LLM-like tiny decoder-only transformer.`
+## 6. Artifacts
 
-This does not make the project “realistic” in the full LLM sense.  
-But it does materially improve its external credibility.
-
-## 6. Best Current Use Of The Bridge Result
-
-The bridge result should not replace the main `Family B` line.  
-Instead, it should be used as:
-
-- a credibility enhancer when asking researchers for feedback
-- a supporting argument that the project is not just a one-backbone curiosity
-- a first step toward more paper-grade external validity
-
-## 7. Best Current Conclusion
-
-`The Family B visibility-gated shortcut/composition story survives a more LLM-like tiny bridge backbone, and becomes even cleaner there.`
-
-That makes the current project more plausible as a paper seed rather than just a well-instrumented toy experiment.
+- Bridge result card: [family_b_bridge_result_card.md](../results/family_b_bridge_result_card.md)
+- Bridge visibility JSON: [family_b_bridge_visibility_probe.json](../results/family_b_bridge_visibility_probe.json)
+- Bridge shortcut JSON: [family_b_bridge_shortcut_probe.json](../results/family_b_bridge_shortcut_probe.json)
+- Claim audit: [family_b_claim_audit.md](../results/family_b_claim_audit.md)

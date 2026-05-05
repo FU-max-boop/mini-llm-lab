@@ -15,3 +15,4 @@ python3 experiments/family_b_single_clue_shortcut_diagnostic.py --scale stage1
 python3 experiments/family_b_bridge_visibility_probe.py
 python3 experiments/family_b_bridge_shortcut_probe.py
 python3 experiments/family_b_main_figure.py
+python3 scripts/audit_public_claims.py
